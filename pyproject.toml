@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=65.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "motion-intelligence"
+version = "0.1.0"
+description = "Procedural animation, rigging, and motion intelligence platform for game dev, VFX, and robotics"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "Motion Intelligence", email = "dev@motion-intelligence.local"}
+]
+keywords = ["animation", "rigging", "mocap", "procedural", "game-dev", "vfx"]
+
+dependencies = [
+    "numpy>=1.24.0",
+    "pydantic>=2.0.0",
+    "pyyaml>=6.0",
+    "click>=8.1.0",
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+]
+
+optional-dependencies.blender = [
+    "bpy>=3.5.0",
+]
+optional-dependencies.mocap = [
+    "mediapipe>=0.10.0",
+    "opencv-python>=4.8.0",
+]
+optional-dependencies.llm = [
+    "openai>=1.0.0",
+    "langchain>=0.1.0",
+]
+optional-dependencies.dev = [
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "flake8>=6.0.0",
+    "mypy>=1.5.0",
+    "pytest-xdist>=3.3.0",
+]
+
+[project.scripts]
+motion-cli = "motion_intelligence.cli.main:cli"
+
+[tool.setuptools]
+packages = ["motion_intelligence"]
+
+[tool.setuptools.package-data]
+motion_intelligence = [
+    "presets/*.yaml",
+    "templates/*.json",
+]
+
+[tool.black]
+line-length = 100
+target-version = ['py311']
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short --cov=motion_intelligence"
